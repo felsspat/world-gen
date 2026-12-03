@@ -1,0 +1,117 @@
+{
+  "sea_level_m": 0.0,
+  "continents": { "scale_m": 12000.0, "octaves": 4, "amplitude_m": 90.0, "offset_m": 28.0 },
+  "hills": { "scale_m": 1600.0, "octaves": 5, "amplitude_m": 85.0 },
+  "detail": { "scale_m": 70.0, "octaves": 3, "amplitude_m": 1.5 },
+  "rivers": {
+    "scale_m": 7000.0,
+    "octaves": 3,
+    "width": 0.004,
+    "bank": 0.025,
+    "depth_m": 2.5,
+    "max_height_m": 140.0
+  },
+  "climate": {
+    "temperature_scale_m": 30000.0,
+    "moisture_scale_m": 8000.0,
+    "flat_temperature_c": 10.0,
+    "variation_c": 5.0,
+    "large_scale_m": 1200000.0,
+    "large_variation_c": 6.0,
+    "equator_temperature_c": 28.0,
+    "pole_temperature_c": -25.0,
+    "lapse_c_per_km": 6.5,
+    "season": {
+      "swing_equator_c": 3.0,
+      "swing_pole_c": 26.0,
+      "lag": 0.08,
+      "flat_latitude_deg": 48.0,
+      "freeze_below_c": -1.0,
+      "autumn_below_c": 10.0,
+      "bare_below_c": 3.0
+    },
+    "weather": {
+      "front_scale_m": 60000.0,
+      "change_s": 2400.0,
+      "westerly_m_s": 40.0,
+      "trade_m_s": 25.0,
+      "rain_belt_swing_deg": 14.0,
+      "day_swing_c": 5.0,
+      "snow_below_c": 0.5,
+      "rain_above_c": 2.0,
+      "thunder_above_c": 18.0,
+      "strikes_per_km2_min": 0.05
+    }
+  },
+  "woods": { "scale_m": 1200.0, "octaves": 4 },
+  "mountains": {
+    "belt_scale_m": 70000.0,
+    "belt_threshold": 0.15,
+    "ridge_scale_m": 24000.0,
+    "ridge_threshold": 0.86,
+    "amplitude_m": 2800.0,
+    "detail_scale_m": 1800.0,
+    "detail_amplitude_m": 380.0
+  },
+  "volcanoes": {
+    "spacing_m": 250000.0,
+    "chance": 0.35,
+    "radius_m": [3000.0, 6500.0],
+    "height_m": [1200.0, 3200.0],
+    "crater_fraction": 0.12,
+    "crater_depth_m": 150.0,
+    "lava_fill": 0.45
+  },
+  "underworld": {
+    "floor_offset_m": 48.0,
+    "floor": { "scale_m": 260.0, "octaves": 4, "amplitude_m": 12.0 },
+    "ceiling_scale_m": 180.0,
+    "pillar_scale_m": 45.0,
+    "pillar_threshold": 0.42,
+    "lava_scale_m": 420.0,
+    "moss_scale_m": 150.0,
+    "mushroom_spacing_m": 7.0,
+    "mushroom_chance": 0.15,
+    "mushroom_species": "giant_mushroom",
+    "shaft_radius_m": 4.0,
+    "stair_pitch_m": 6.0,
+    "slice_above_floor_m": 10.0
+  },
+  "brooks": {
+    "scale_m": 1400.0,
+    "octaves": 2,
+    "width": 0.0012,
+    "depth_m": 1.1,
+    "water_below_bank_m": 0.35,
+    "river_band": 0.3,
+    "max_height_m": 600.0
+  },
+  "streams": {
+    "source_spacing_m": 900.0,
+    "source_chance": 0.6,
+    "min_source_height_m": 220.0,
+    "step_m": 24.0,
+    "max_steps": 240,
+    "width_m": [0.8, 2.6],
+    "depth_m": [0.6, 1.4],
+    "water_below_bank_m": 0.3,
+    "region_m": 2048.0
+  },
+  "planet": {
+    "scale_fraction": 0.4,
+    "octaves": 6,
+    "ocean_depth_m": 600.0,
+    "land_factor": 0.12,
+    "land_bias": -0.16
+  },
+  "tree_spacing_m": 4.5,
+  "tree_variants": 20,
+  "max_crown_cover": 0.55,
+  "beach_height_m": 1.5,
+  "subsurface_depth_m": 3.0,
+  "ores": [
+    { "block": "coal_ore", "host": "stone", "depth_min_m": 3.0, "depth_max_m": 40.0, "scale_m": 9.0, "threshold": 0.55, "salt": 1 },
+    { "block": "iron_ore", "host": "stone", "depth_min_m": 4.0, "depth_max_m": 60.0, "scale_m": 7.0, "threshold": 0.58, "salt": 2 },
+    { "block": "copper_ore", "host": "stone", "depth_min_m": 6.0, "depth_max_m": 60.0, "scale_m": 6.0, "threshold": 0.62, "salt": 3 }
+  ]
+}

@@ -1,0 +1,11 @@
+# Test runner settings (cargo nextest, see tools/test.sh). All tests of all crates run in
+# parallel, each in its own process; a test still running after 5 minutes is stopped and
+# counts as failed, so nothing hangs for ever.
+
+[profile.default]
+slow-timeout = { period = "30s", terminate-after = 10 }
+fail-fast = false
+# "leak" also names tests whose output stays open after they end (on a busy Windows machine
+# this has kept nextest from finishing).
+status-level = "leak"
+final-status-level = "slow"

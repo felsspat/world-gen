@@ -1,0 +1,15 @@
+[package]
+name = "world-gen"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Deterministic land for any game: heights, water, climate and biomes on flat maps or planets, and the real Earth from an atlas. No voxels."
+
+[dependencies]
+basics-rng.workspace = true
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+postcard.workspace = true
+noise.workspace = true
+flate2.workspace = true

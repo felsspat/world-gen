@@ -1,0 +1,423 @@
+{
+  "sets": {
+    "temperate": ["temperate"],
+    "earth": ["temperate", "steppe", "swamp", "taiga", "tundra", "desert", "savanna", "rainforest"]
+  },
+  "biomes": [
+    {
+      "id": "temperate",
+      "fire_fuel": 0.6,
+      "name_key": "biome.temperate",
+      "temperature_c": [5.0, 22.0],
+      "moisture": [0.38, 0.66],
+      "surface": "grass",
+      "subsurface": "dirt",
+      "beach": "sand",
+      "underwater": "gravel",
+      "snow": "snow",
+      "rock": "stone",
+      "snowline_m": 2200.0,
+      "snow_below_c": -2.0,
+      "treeline_m": 1700.0,
+      "conifers_only_above_m": 900.0,
+      "woods_threshold": 0.05,
+      "woods_ramp": 0.12,
+      "forest_tree_chance": 0.8,
+      "meadow_tree_chance": 0.015,
+      "trees": [
+        { "species": "oak", "weight": 3.0 },
+        { "species": "beech", "weight": 2.5 },
+        { "species": "maple", "weight": 2.0 },
+        { "species": "linden", "weight": 1.5 },
+        { "species": "chestnut", "weight": 1.0 },
+        { "species": "poplar", "weight": 0.6 },
+        { "species": "willow", "weight": 0.4 },
+        { "species": "spruce", "weight": 2.0 },
+        { "species": "birch", "weight": 1.5 }
+      ],
+      "undergrowth": {
+        "spacing_m": 2.5,
+        "forest_chance": 0.5,
+        "open_chance": 0.05,
+        "forest": [
+          { "species": "fern", "weight": 4.0 },
+          { "species": "bush", "weight": 1.0 },
+          { "species": "boulder", "weight": 0.4 }
+        ],
+        "open": [
+          { "species": "bush", "weight": 2.0 },
+          { "species": "boulder", "weight": 1.0 },
+          { "species": "fern", "weight": 0.5 }
+        ]
+      },
+      "ground_cover": [
+        { "block": "poppy", "chance": 0.10, "patch_m": 22.0 },
+        { "block": "dandelion", "chance": 0.10, "patch_m": 17.0 },
+        { "block": "cornflower", "chance": 0.08, "patch_m": 26.0 },
+        { "block": "daisy", "chance": 0.06, "patch_m": 12.0 },
+        { "block": "tall_grass", "chance": 0.22 }
+      ]
+    },
+    {
+      "id": "swamp",
+      "fire_fuel": 0.15,
+      "name_key": "biome.swamp",
+      "temperature_c": [4.0, 22.0],
+      "moisture": [0.66, 1.0],
+      "max_height_m": 60.0,
+      "surface": "swamp_grass",
+      "subsurface": "mud",
+      "beach": "mud",
+      "underwater": "mud",
+      "snow": "snow",
+      "rock": "stone",
+      "snowline_m": 2200.0,
+      "snow_below_c": -2.0,
+      "treeline_m": 1700.0,
+      "conifers_only_above_m": 900.0,
+      "woods_threshold": 0.0,
+      "woods_ramp": 0.3,
+      "forest_tree_chance": 0.3,
+      "meadow_tree_chance": 0.06,
+      "pools": 0.4,
+      "trees": [
+        { "species": "birch", "weight": 3.0 },
+        { "species": "willow", "weight": 2.5 },
+        { "species": "spruce", "weight": 1.0 }
+      ],
+      "undergrowth": {
+        "spacing_m": 2.0,
+        "forest_chance": 0.5,
+        "open_chance": 0.45,
+        "forest": [
+          { "species": "fern", "weight": 3.0 },
+          { "species": "reed", "weight": 2.0 },
+          { "species": "bush", "weight": 1.0 }
+        ],
+        "open": [
+          { "species": "reed", "weight": 4.0 },
+          { "species": "fern", "weight": 1.0 }
+        ]
+      },
+      "ground_cover": [
+        { "block": "cornflower", "chance": 0.04, "patch_m": 15.0 },
+        { "block": "tall_grass", "chance": 0.35 }
+      ]
+    },
+    {
+      "id": "desert",
+      "fire_fuel": 0.03,
+      "name_key": "biome.desert",
+      "temperature_c": [22.0, 60.0],
+      "moisture": [0.0, 0.55],
+      "surface": "sand",
+      "subsurface": "sand",
+      "beach": "sand",
+      "underwater": "sand",
+      "snow": "snow",
+      "rock": "sandstone",
+      "snowline_m": 3800.0,
+      "snow_below_c": -2.0,
+      "treeline_m": 2500.0,
+      "woods_threshold": 0.15,
+      "woods_ramp": 0.2,
+      "forest_tree_chance": 0.06,
+      "meadow_tree_chance": 0.004,
+      "trees": [
+        { "species": "cactus", "weight": 1.0 }
+      ],
+      "undergrowth": {
+        "spacing_m": 4.0,
+        "forest_chance": 0.05,
+        "open_chance": 0.05,
+        "forest": [{ "species": "boulder", "weight": 1.0 }],
+        "open": [{ "species": "boulder", "weight": 1.0 }]
+      }
+    },
+    {
+      "id": "steppe",
+      "fire_fuel": 0.8,
+      "name_key": "biome.steppe",
+      "temperature_c": [5.0, 22.0],
+      "moisture": [0.0, 0.38],
+      "surface": "dry_grass",
+      "subsurface": "dirt",
+      "beach": "sand",
+      "underwater": "gravel",
+      "snow": "snow",
+      "rock": "stone",
+      "snowline_m": 2400.0,
+      "snow_below_c": -2.0,
+      "treeline_m": 1700.0,
+      "conifers_only_above_m": 900.0,
+      "woods_threshold": 0.3,
+      "woods_ramp": 0.2,
+      "forest_tree_chance": 0.25,
+      "meadow_tree_chance": 0.002,
+      "trees": [
+        { "species": "oak", "weight": 2.0 },
+        { "species": "birch", "weight": 2.0 },
+        { "species": "poplar", "weight": 1.5 },
+        { "species": "maple", "weight": 1.0 },
+        { "species": "spruce", "weight": 1.0 }
+      ],
+      "undergrowth": {
+        "spacing_m": 3.5,
+        "forest_chance": 0.3,
+        "open_chance": 0.04,
+        "forest": [
+          { "species": "bush", "weight": 2.0 },
+          { "species": "boulder", "weight": 1.0 }
+        ],
+        "open": [
+          { "species": "bush", "weight": 1.0 },
+          { "species": "boulder", "weight": 1.5 }
+        ]
+      },
+      "ground_cover": [
+        { "block": "poppy", "chance": 0.12, "patch_m": 30.0 },
+        { "block": "cornflower", "chance": 0.05, "patch_m": 20.0 },
+        { "block": "dry_tall_grass", "chance": 0.4 }
+      ]
+    },
+    {
+      "id": "taiga",
+      "fire_fuel": 0.7,
+      "name_key": "biome.taiga",
+      "temperature_c": [-3.0, 5.0],
+      "moisture": [0.0, 1.0],
+      "surface": "taiga_grass",
+      "subsurface": "dirt",
+      "beach": "gravel",
+      "underwater": "gravel",
+      "snow": "snow",
+      "rock": "stone",
+      "snowline_m": 2200.0,
+      "snow_below_c": -6.0,
+      "treeline_m": 1700.0,
+      "woods_threshold": -0.15,
+      "woods_ramp": 0.15,
+      "forest_tree_chance": 0.85,
+      "meadow_tree_chance": 0.04,
+      "trees": [
+        { "species": "spruce", "weight": 6.0 },
+        { "species": "birch", "weight": 1.0 }
+      ],
+      "undergrowth": {
+        "spacing_m": 2.5,
+        "forest_chance": 0.45,
+        "open_chance": 0.1,
+        "forest": [
+          { "species": "fern", "weight": 2.0 },
+          { "species": "boulder", "weight": 1.0 },
+          { "species": "bush", "weight": 0.5 }
+        ],
+        "open": [
+          { "species": "boulder", "weight": 2.0 },
+          { "species": "bush", "weight": 1.0 }
+        ]
+      },
+      "ground_cover": [
+        { "block": "blueberry", "chance": 0.25, "patch_m": 14.0 },
+        { "block": "heather", "chance": 0.15, "patch_m": 24.0 },
+        { "block": "tall_grass", "chance": 0.12 }
+      ]
+    },
+    {
+      "id": "tundra",
+      "fire_fuel": 0.2,
+      "name_key": "biome.tundra",
+      "temperature_c": [-60.0, -3.0],
+      "moisture": [0.0, 1.0],
+      "surface": "tundra_grass",
+      "subsurface": "dirt",
+      "beach": "gravel",
+      "underwater": "gravel",
+      "snow": "snow",
+      "rock": "stone",
+      "snowline_m": 2200.0,
+      "snow_below_c": -12.0,
+      "treeline_m": 1700.0,
+      "woods_threshold": 0.35,
+      "woods_ramp": 0.3,
+      "forest_tree_chance": 0.05,
+      "meadow_tree_chance": 0.002,
+      "trees": [
+        { "species": "spruce", "weight": 1.0 }
+      ],
+      "undergrowth": {
+        "spacing_m": 3.0,
+        "forest_chance": 0.2,
+        "open_chance": 0.12,
+        "forest": [
+          { "species": "bush", "weight": 1.0 },
+          { "species": "boulder", "weight": 1.0 }
+        ],
+        "open": [
+          { "species": "boulder", "weight": 3.0 },
+          { "species": "bush", "weight": 0.5 }
+        ]
+      },
+      "ground_cover": [
+        { "block": "cotton_grass", "chance": 0.2, "patch_m": 18.0 },
+        { "block": "heather", "chance": 0.12, "patch_m": 22.0 },
+        { "block": "dry_tall_grass", "chance": 0.08 }
+      ]
+    },
+    {
+      "id": "savanna",
+      "fire_fuel": 0.9,
+      "name_key": "biome.savanna",
+      "temperature_c": [22.0, 60.0],
+      "moisture": [0.55, 0.63],
+      "surface": "dry_grass",
+      "subsurface": "dirt",
+      "beach": "sand",
+      "underwater": "sand",
+      "snow": "snow",
+      "rock": "sandstone",
+      "snowline_m": 3800.0,
+      "snow_below_c": -2.0,
+      "treeline_m": 2500.0,
+      "woods_threshold": 0.2,
+      "woods_ramp": 0.3,
+      "forest_tree_chance": 0.12,
+      "meadow_tree_chance": 0.006,
+      "trees": [
+        { "species": "acacia", "weight": 1.0 }
+      ],
+      "undergrowth": {
+        "spacing_m": 4.0,
+        "forest_chance": 0.15,
+        "open_chance": 0.05,
+        "forest": [
+          { "species": "bush", "weight": 2.0 },
+          { "species": "boulder", "weight": 1.0 }
+        ],
+        "open": [
+          { "species": "boulder", "weight": 1.0 },
+          { "species": "bush", "weight": 1.0 }
+        ]
+      },
+      "ground_cover": [
+        { "block": "dry_tall_grass", "chance": 0.55 }
+      ]
+    },
+    {
+      "id": "rainforest",
+      "fire_fuel": 0.25,
+      "name_key": "biome.rainforest",
+      "temperature_c": [22.0, 60.0],
+      "moisture": [0.63, 1.0],
+      "surface": "jungle_grass",
+      "subsurface": "dirt",
+      "beach": "sand",
+      "underwater": "mud",
+      "snow": "snow",
+      "rock": "stone",
+      "snowline_m": 3800.0,
+      "snow_below_c": -2.0,
+      "treeline_m": 2800.0,
+      "conifers_only_above_m": 1600.0,
+      "woods_threshold": -0.2,
+      "woods_ramp": 0.15,
+      "forest_tree_chance": 0.9,
+      "meadow_tree_chance": 0.08,
+      "trees": [
+        { "species": "jungle", "weight": 4.0 },
+        { "species": "palm", "weight": 1.5 },
+        { "species": "spruce", "weight": 0.2 }
+      ],
+      "undergrowth": {
+        "spacing_m": 2.0,
+        "forest_chance": 0.65,
+        "open_chance": 0.3,
+        "forest": [
+          { "species": "fern", "weight": 4.0 },
+          { "species": "bush", "weight": 2.0 }
+        ],
+        "open": [
+          { "species": "bush", "weight": 2.0 },
+          { "species": "fern", "weight": 2.0 }
+        ]
+      },
+      "ground_cover": [
+        { "block": "tall_grass", "chance": 0.3 }
+      ]
+    }
+  ],
+  "trees": {
+    "oak": {
+      "log": "oak_log", "leaves": "oak_leaves", "shape": "round",
+      "height_m": [7.0, 12.0], "crown_radius_m": [2.8, 4.5], "trunk_radius_m": [0.35, 0.6]
+    },
+    "beech": {
+      "log": "beech_log", "leaves": "beech_leaves", "shape": "round",
+      "height_m": [9.0, 15.0], "crown_radius_m": [2.5, 4.0], "trunk_radius_m": [0.3, 0.5]
+    },
+    "spruce": {
+      "log": "spruce_log", "leaves": "spruce_needles", "shape": "cone",
+      "height_m": [10.0, 18.0], "crown_radius_m": [2.0, 3.2], "trunk_radius_m": [0.25, 0.45]
+    },
+    "giant_mushroom": {
+      "log": "mushroom_stem", "leaves": "mushroom_cap", "shape": "mushroom",
+      "height_m": [4.0, 7.5], "crown_radius_m": [1.8, 3.4], "trunk_radius_m": [0.35, 0.65]
+    },
+    "cactus": {
+      "log": "cactus", "leaves": "cactus", "shape": "cactus",
+      "height_m": [2.0, 4.5], "crown_radius_m": [0.8, 1.6], "trunk_radius_m": [0.25, 0.4]
+    },
+    "bush": {
+      "log": "oak_log", "leaves": "bush_leaves", "shape": "bush",
+      "height_m": [1.0, 1.9], "crown_radius_m": [0.8, 1.5], "trunk_radius_m": [0.1, 0.15]
+    },
+    "reed": {
+      "log": "reed", "leaves": "reed", "shape": "reed",
+      "height_m": [1.0, 2.2], "crown_radius_m": [0.4, 0.9], "trunk_radius_m": [0.05, 0.1]
+    },
+    "fern": {
+      "log": "fern", "leaves": "fern", "shape": "fern",
+      "height_m": [0.5, 1.0], "crown_radius_m": [0.5, 0.9], "trunk_radius_m": [0.05, 0.1]
+    },
+    "boulder": {
+      "log": "stone", "leaves": "moss", "shape": "boulder",
+      "height_m": [0.8, 2.0], "crown_radius_m": [0.7, 1.6], "trunk_radius_m": [0.1, 0.2]
+    },
+    "birch": {
+      "log": "birch_log", "leaves": "birch_leaves", "shape": "column",
+      "height_m": [8.0, 13.0], "crown_radius_m": [1.5, 2.4], "trunk_radius_m": [0.2, 0.3]
+    },
+    "acacia": {
+      "log": "acacia_log", "leaves": "acacia_leaves", "shape": "umbrella",
+      "height_m": [5.0, 9.0], "crown_radius_m": [3.0, 5.0], "trunk_radius_m": [0.25, 0.4]
+    },
+    "palm": {
+      "log": "palm_log", "leaves": "palm_leaves", "shape": "palm",
+      "height_m": [8.0, 14.0], "crown_radius_m": [2.5, 4.0], "trunk_radius_m": [0.25, 0.35]
+    },
+    "maple": {
+      "log": "beech_log", "leaves": "maple_leaves", "shape": "round",
+      "height_m": [8.0, 14.0], "crown_radius_m": [3.0, 4.6], "trunk_radius_m": [0.3, 0.55]
+    },
+    "linden": {
+      "log": "oak_log", "leaves": "linden_leaves", "shape": "round",
+      "height_m": [10.0, 17.0], "crown_radius_m": [2.8, 4.2], "trunk_radius_m": [0.35, 0.6]
+    },
+    "chestnut": {
+      "log": "chestnut_log", "leaves": "chestnut_leaves", "shape": "round",
+      "height_m": [8.0, 13.0], "crown_radius_m": [3.4, 5.0], "trunk_radius_m": [0.45, 0.75]
+    },
+    "poplar": {
+      "log": "beech_log", "leaves": "poplar_leaves", "shape": "column",
+      "height_m": [14.0, 22.0], "crown_radius_m": [1.4, 2.0], "trunk_radius_m": [0.3, 0.45]
+    },
+    "willow": {
+      "log": "oak_log", "leaves": "willow_leaves", "shape": "weeping",
+      "height_m": [7.0, 11.0], "crown_radius_m": [3.0, 4.6], "trunk_radius_m": [0.35, 0.6]
+    },
+    "jungle": {
+      "log": "jungle_log", "leaves": "jungle_leaves", "shape": "round",
+      "height_m": [16.0, 26.0], "crown_radius_m": [4.0, 5.5], "trunk_radius_m": [0.6, 0.95]
+    }
+  }
+}
