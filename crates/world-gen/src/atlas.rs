@@ -35,15 +35,20 @@ impl LatLon {
     pub fn of_dir(dir: DVec3) -> Self {
         let d = dir.normalize_or_zero();
         Self {
-            lat: d.z.clamp(-1.0, 1.0).asin().to_degrees(),
-            lon: d.y.atan2(d.x).to_degrees(),
+            lat: basics_math::asin(d.z).to_degrees(),
+            lon: basics_math::atan2(d.y, d.x).to_degrees(),
         }
     }
 
     /// The unit direction in planet axes (inverse of [`Self::of_dir`]).
     pub fn dir(self) -> DVec3 {
         let (lat, lon) = (self.lat.to_radians(), self.lon.to_radians());
-        DVec3::new(lat.cos() * lon.cos(), lat.cos() * lon.sin(), lat.sin())
+        let (cos_lat, sin_lat) = (basics_math::cos(lat), basics_math::sin(lat));
+        DVec3::new(
+            cos_lat * basics_math::cos(lon),
+            cos_lat * basics_math::sin(lon),
+            sin_lat,
+        )
     }
 
     /// Great-circle distance in real metres.

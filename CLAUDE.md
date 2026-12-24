@@ -1,33 +1,33 @@
-# world-gen – Hinweise für Claude
+# world-gen – Notes for Claude
 
-Voxelfreie, deterministische Weltgenerierung für alle Spiele: Höhe, Wasser, Klima, Biome (flach oder Planet, jede
-Detailstufe) und die echte Erde aus einem Atlas. Aus voxel-engine `voxel-worldgen` übernommen (terrain, atlas, earth,
-cache) – am 3.12.2026 Bit für Bit gleich (96 000 Säulen verglichen). **Ziel: alle Projekte nutzen world-gen**
-(Nutzer, 3.12.2026); Verbesserungen dürfen die Ergebnisse ändern, auch für voxel-engine – Bit-Gleichheit ist kein Ziel.
-Der Golden-Test `heights_match_voxel_engine` meldet nur, dass sich Welten ändern: dann bewusst anpassen.
-Kommunikation mit dem Nutzer auf Deutsch; Code, Kommentare, Bezeichner und Commit-Nachrichten auf Englisch.
+Voxel-free, deterministic world generation for all games: height, water, climate, biomes (flat or planet, any
+level of detail) and the real Earth from an atlas. Taken over from voxel-engine `voxel-worldgen` (terrain, atlas, earth,
+cache) – bit-for-bit identical on 3.12.2026 (96 000 columns compared). **Goal: all projects use world-gen**
+(user, 3.12.2026); improvements may change the results, also for voxel-engine – bit equality is not a goal.
+The golden test `heights_match_voxel_engine` only reports that worlds change: then adjust it deliberately.
+Communicate with the user in German; code, comments, identifiers and commit messages in English.
 
-## Arbeitsweise
-- Vor jedem Commit `tools/check.sh`; erst bei `ALL OK` committen. Commit und Push nur auf Wunsch.
-- Tests über `tools/test.sh`, nie `cargo test` direkt.
-- Determinismus ist Pflicht; `noise` bleibt auf 0.9 (andere Versionen = andere Welten). Keine Sonderregeln für Seeds.
-- Ergebnisse ändern sich nur bewusst: Golden-Werte anpassen und es dem Nutzer sagen (alle Spiele bekommen andere Welten).
+## Way of working
+- Before every commit run `tools/check.sh`; commit only on `ALL OK`. Commit and push only on request.
+- Run tests via `tools/test.sh`, never `cargo test` directly.
+- Determinism is mandatory; `noise` stays at 0.9 (other versions = other worlds). No special rules for seeds.
+- Results change only deliberately: adjust the golden values and tell the user (all games get different worlds).
 
-## Aufbau
+## Structure
 - `Terrain::new(seed, WorldgenData)`, `column(p, up)`, `column_detail(p, up, feature)`, `height`, `volcano_near`.
-  `up = None`: flache Karte (x, y in Metern), sonst Richtung vom Planetenmittelpunkt.
-- `WorldgenData::embedded(set)` aus `data/worldgen.json` + `data/biomes.json` (Sets `temperate`, `earth`).
-  Die JSON-Dateien dürfen mehr enthalten (voxel-engine: Bäume, Jahreszeiten, Wetter, Unterwelt).
-- `Biome` nennt Materialien und Bäume nur beim Namen; das Spiel ordnet sie Blöcken oder Texturen zu.
-- Erde: `Earth::shared(path, radius)` + `Terrain::with_earth`; Atlas `../voxel-engine/data/atlas/earth.atlas`.
+  `up = None`: flat map (x, y in metres), otherwise direction from the planet's centre.
+- `WorldgenData::embedded(set)` from `data/worldgen.json` + `data/biomes.json` (sets `temperate`, `earth`).
+  The JSON files may contain more (voxel-engine: trees, seasons, weather, underworld).
+- `Biome` names materials and trees only by name; the game maps them to blocks or textures.
+- Earth: `Earth::shared(path, radius)` + `Terrain::with_earth`; atlas `../voxel-engine/data/atlas/earth.atlas`.
 
-- `Region::generate(seed, data, origin, size, cell, &RegionParams)`: begrenztes Gebiet mit echter Entwässerung
-  (Priority-Flood auf doppelt so großem Grobraster, Einzugsgebiet, Flüsse bergab mit Mäandern und wachsender Breite,
-  Seen nur in tiefen/großen Senken mit eingeschnittenem Abfluss, Meer nur mit dem Rand verbunden, Klima grob und
-  am Wasser feuchter). Schaltet die Rausch-Flüsse (`rivers.enabled`, `brooks.enabled`) ab.
+- `Region::generate(seed, data, origin, size, cell, &RegionParams)`: bounded area with real drainage
+  (priority flood on a coarse grid twice as large, catchment area, rivers flowing downhill with meanders and growing width,
+  lakes only in deep/large depressions with an incised outflow, sea only connected to the edge, climate coarse and
+  wetter near water). Switches off the noise rivers (`rivers.enabled`, `brooks.enabled`).
 
-## Noch offen
-- voxel-engine braucht für seine endlose Welt eine gekachelte/hierarchische Variante der Region-Entwässerung.
-- `streams.rs`, `season.rs`, `weather.rs` (Klima-Teil) aus voxel-worldgen holen, wenn ein Spiel sie braucht.
-- `world-atlas`-Werkzeug (ersetzt `voxel-atlas` und `trainsim-atlas`).
-- voxel-engine und train-game auf world-gen umstellen (nur auf Wunsch, je mit eigenem `check.sh`).
+## Still open
+- voxel-engine needs a tiled/hierarchical variant of the region drainage for its endless world.
+- Fetch `streams.rs`, `season.rs`, `weather.rs` (climate part) from voxel-worldgen when a game needs them.
+- `world-atlas` tool (replaces `voxel-atlas` and `trainsim-atlas`).
+- Switch voxel-engine and train-game to world-gen (only on request, each with its own `check.sh`).

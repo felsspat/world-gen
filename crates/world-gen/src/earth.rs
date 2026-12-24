@@ -35,7 +35,7 @@ const LAKE_CELL_DEG: f64 = 1.0;
 
 /// The point `east`/`north` metres (on a sphere of `radius`) from `p`.
 fn offset(p: LatLon, east: f64, north: f64, radius: f64) -> LatLon {
-    let cos = p.lat.to_radians().cos().max(1e-6);
+    let cos = basics_math::cos(p.lat.to_radians()).max(1e-6);
     LatLon::new(
         p.lat + (north / radius).to_degrees(),
         p.lon + (east / (radius * cos)).to_degrees(),
@@ -50,7 +50,7 @@ fn local(a: LatLon, b: LatLon, radius: f64) -> (f64, f64) {
     } else if dlon < -180.0 {
         dlon += 360.0;
     }
-    let cos = ((a.lat + b.lat) / 2.0).to_radians().cos();
+    let cos = basics_math::cos(((a.lat + b.lat) / 2.0).to_radians());
     (
         dlon.to_radians() * radius * cos,
         (b.lat - a.lat).to_radians() * radius,
@@ -114,7 +114,10 @@ impl Relief<'_> {
         let east = self.coarse(offset(p, 1000.0, 0.0, self.radius)) - coarse;
         let north = self.coarse(offset(p, 0.0, 1000.0, self.radius)) - coarse;
         let relief = (east * east + north * north).sqrt();
-        (2.0 * s + 0.15 * relief).min(200.0 * s)
+        // Real mountains (steeper than about 25 m per km even in the coarse heights) have peaks
+        // and valleys between the atlas' points that it knows nothing of.
+        let alpine = (relief - 25.0).max(0.0) * 4.0;
+        (2.0 * s + 0.15 * relief + alpine).min(420.0 * s)
     }
 
     /// Half width of the water and width of the valley floor beside it, planet metres.
@@ -272,7 +275,7 @@ impl Dryness {
         let ew: Vec<f32> = (0..height)
             .map(|r| {
                 let lat = node(r, 0).lat.to_radians();
-                (ns as f64 * lat.cos()).max(0.5) as f32
+                (ns as f64 * basics_math::cos(lat)).max(0.5) as f32
             })
             .collect();
         let far = 1.0e5f32;

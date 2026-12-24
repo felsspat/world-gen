@@ -556,7 +556,7 @@ impl Terrain {
             None => cl.flat_temperature_c,
             Some(dir) => {
                 // Squared like the zonal mean on Earth: mild mid-latitudes, cold poles.
-                let latitude = dir.z.clamp(-1.0, 1.0).asin().abs() / FRAC_PI_2;
+                let latitude = basics_math::asin(dir.z).abs() / FRAC_PI_2;
                 cl.equator_temperature_c
                     + (cl.pole_temperature_c - cl.equator_temperature_c) * latitude * latitude
             }
